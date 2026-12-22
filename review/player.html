@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>alpanjali · The green parrot</title>
+<style>
+/* type */
+:root{color-scheme:light;--ink:#103d3e;--green:#086759;--teal:#0e514f;--cream:#fffaf0;--yellow:#ffd36d;--paper:#f7f2e6;--edge:#d3d9cc;font:16px/1.55 Inter,system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body,p,h1,h2{margin:0}
+body{background:radial-gradient(ellipse at 90% 0%,#fde4ac66,transparent 48%),var(--paper);min-height:100vh}
+h1,h2,.logo,[lang=sa]{font-family:Tiro,Georgia,"Nirmala UI",serif;font-weight:400}
+header,main{width:min(92%,1030px);margin:auto}
+header,.logo,.bar,.switch,.buttons,#choices,.tags{display:flex;align-items:center;gap:10px}
+header{min-height:82px;justify-content:space-between;border-bottom:1px solid var(--edge)}
+.logo{font-size:1.71rem;line-height:1.2;letter-spacing:-.04em}
+.mark{width:36px}
+button{background:transparent;color:inherit;font:inherit;font-weight:600;cursor:pointer;border:1px solid #b6c5bf;border-radius:40px;min-height:46px;padding:9px 18px}
+button:focus-visible,summary:focus-visible{outline:3px solid #c75914;outline-offset:4px}
+button:hover{background:#f4e9ce}
+#lang{padding:5px 17px;font-size:.92rem;font-weight:550}
+.bar{justify-content:space-between;flex-wrap:wrap;margin:28px 0 20px}
+.kicker{font-size:.75rem;letter-spacing:.105em;color:#386960;text-transform:uppercase;font-weight:700}
+.switch{background:#e8e7d9;border-radius:40px;padding:5px;gap:2px}
+.switch button{font-size:.89rem;font-weight:600;line-height:1.3;min-height:42px;padding:9px 19px;border-color:transparent}
+.switch button[aria-pressed=true]{background:var(--teal);color:#fff}
+.stage{display:grid;grid-template-columns:46% 54%;background:var(--cream);border:1px solid #103d3e18;border-radius:28px;box-shadow:0 16px 42px -18px #553a0f27;overflow:hidden}
+.art{position:relative;display:grid;place-items:center;isolation:isolate;min-height:448px;background:linear-gradient(160deg,#103740,#125658 64%,#086458);color:var(--cream)}
+#scene{width:100%;max-height:390px;display:block}
+#turtle,.done #parrot,.test #parrot{display:none}
+.test #turtle,.done #turtle{display:block}
+#parrot{--body:#e8e2cd;--wing:#b9bfaa;--shade:#899786}
+#turtle{--body:#e8e2cd;--wing:#b9bfaa;--shade:#899786}
+.coloured #parrot,.coloured #turtle{--body:#c5e96d;--wing:#75c556;--shade:#30936e}
+#animal{transform-origin:240px 282px}
+.singing #animal{animation:bop .38s alternate infinite ease-in-out}
+@keyframes bop{to{transform:translateY(-7px) rotate(2deg)}}
+.singing .notes{animation:note .8s ease-in-out alternate infinite}
+@keyframes note{to{transform:translate(4px,-11px)}}
+#lyric{position:absolute;bottom:10%;font-size:clamp(1.8rem,3.1vw,2.45rem);line-height:1.4;word-spacing:.18em}
+.singing #lyric{color:var(--yellow)}
+#play{color:var(--yellow);border-color:#ffe6aa6b;background:#163e40;display:flex;gap:8px;align-items:center;font-size:.88rem}
+#play:hover{background:#22605d}
+.audiobar{position:absolute;left:0;right:0;top:5%;display:flex;align-items:center;justify-content:center;gap:12px}
+#audio{font-size:.76rem;color:#c4ded3}
+.lesson{padding:clamp(22px,4vw,50px);align-self:center}
+h1{font-size:clamp(2.1rem,3.7vw,3.2rem);letter-spacing:-.045em;line-height:1.1;margin:13px 0 18px;text-wrap:balance}
+:lang(hi) h1{letter-spacing:0;line-height:1.32}
+#prompt{font-size:1.035rem;max-width:44ch}
+#choices{margin:23px 0 16px;flex-wrap:wrap;gap:10px}
+#choices button{background:#fffef9;font-size:1.55rem;min-width:93px;line-height:1.4;border-radius:16px;border:1px solid #a4baaa;box-shadow:0 4px #dce5d7;transition:transform .15s}
+#choices button:hover{transform:translateY(-2px);border-color:#086759;background:#f3fae4}
+#choices .won{color:white;background:#096456;border-color:#096456;box-shadow:0 4px #083e39}
+#choices .try{border-color:#b5531b;background:#fff0cf}
+#choices button:disabled{cursor:default;transform:none}
+#feedback{min-height:3.2em;font-size:.945rem;color:#266557}
+#feedback.hint{color:#8e4213}
+#next{padding:11px 22px;background:var(--yellow);color:#153e3b;border:0;margin-top:13px;box-shadow:0 3px #e1ae54}
+.progress{display:flex;gap:6px;margin-top:13px;max-width:114px}
+.progress i{background:#dbded3;height:4px;flex:1;border-radius:4px}.progress i.on{background:#09836b}
+aside{margin-top:26px;padding:0 1px 45px}
+summary{cursor:pointer;line-height:1.6;font-weight:650;font-size:.94rem}
+.notesbody{display:grid;grid-template-columns:1fr 1fr;gap:35px;font-size:.92rem;padding:17px 0;color:#335956}
+h2{font-size:1.38rem;color:var(--ink);margin-bottom:5px}
+.tags{justify-content:space-between;flex-wrap:wrap;color:#4f6762;font-size:.75rem;border-top:1px solid var(--edge);padding-top:15px;margin-top:16px}
+@media(max-width:790px){
+header,main{width:min(92%,580px)}header{min-height:68px}.bar{margin:16px 0 13px;justify-content:center;gap:12px}
+.stage{grid-template-columns:1fr;border-radius:22px}
+.art{min-height:0;height:clamp(215px,31vh,280px)}#scene{height:100%;position:absolute;width:100%;max-width:390px;top:0;left:50%;transform:translateX(-50%)}
+#lyric{font-size:1.62rem;bottom:3%}.audiobar{top:4%}
+#play{min-height:39px;font-size:.82rem;padding:5px 15px}
+.lesson{padding:22px 24px 25px}h1{font-size:2rem;margin:8px 0 12px}
+#choices{margin:16px 0;gap:8px}#choices button{min-width:0;padding:8px 13px;font-size:1.38rem}
+.switch{width:100%}.switch button{padding:8px 6px;flex:1;font-size:.82rem}
+#feedback{min-height:0}#prompt{font-size:.98rem}.notesbody{grid-template-columns:1fr;gap:15px}
+.logo{font-size:1.4rem}.mark{width:31px}.kicker{font-size:.7rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo"><svg aria-hidden="true" viewBox="0 0 44 44" class="mark"><path fill="#0b6a5c" d="M21 41C6 36 1 25 3 15q15 2 18 17M23 41Q43 33 41 15 27 17 23 32"/><path fill="#da733b" d="M22 3Q9 14 22 28 35 14 22 3"/></svg>alpanjali</div>
+<button id="lang" lang="hi">हिन्दी</button>
+</header>
+<main>
+<div class="bar"><p class="kicker" id="ref"></p><div class="switch" role="group" aria-label="Teaching approaches"><button id="paint"></button><button id="echo"></button></div></div>
+<div class="stage">
+<div class="art" id="art">
+<svg id="scene" viewBox="0 0 460 390" aria-hidden="true">
+<defs>
+<radialGradient id="light"><stop stop-color="#e1ee95" stop-opacity=".35"/><stop offset="1" stop-color="#aedc88" stop-opacity="0"/></radialGradient>
+<g id="leaf"><path d="M0 0Q2-48 54-58Q64-13 0 0" fill="currentColor"/><path d="M0 0L40-41" fill="none" stroke="#abe5a2" stroke-width="2" opacity=".3"/></g>
+<g id="star" fill="#ffdc85"><path d="M0-10Q0 0 8 0 0 0 0 10 0 0-8 0 0 0 0-10Z"/></g>
+</defs>
+<circle fill="url(#light)" cx="230" cy="200" r="169"/>
+<circle cx="230" cy="190" r="141" fill="none" stroke="#fff4c9" stroke-opacity=".19" stroke-dasharray="1 8" stroke-linecap="round" stroke-width="1.8"/>
+<use href="#leaf" transform="translate(4 281) scale(1.25)" color="#1a7265"/>
+<use href="#leaf" transform="translate(74 304) rotate(-66) scale(1.3)" color="#288779"/>
+<use href="#leaf" transform="translate(440 320) rotate(-80) scale(1.2)" color="#33826e"/>
+<use href="#leaf" transform="translate(419 302) rotate(4) scale(1.1)" color="#48946b"/>
+<use href="#star" x="94" y="151"/><use href="#star" x="370" y="216"/><use href="#star" x="280" y="81"/>
+<g class="notes" fill="#ffd87e"><path d="M322 161v-40l35-9v38a10 8 0 1 1-4-6v-20l-27 7v30a10 8 0 1 1-4-6Z"/><path d="M133 203v-35q7 12 14 10v6q-9-1-10-6v25a9 7 0 1 1-4-6"/></g>
+<g id="animal" stroke-linejoin="round" stroke-linecap="round">
+<g id="parrot">
+<path d="M86 299Q213 274 380 286" stroke="#573927" stroke-width="14" fill="none"/><path d="M86 295Q213 271 379 282" stroke="#bf8152" stroke-width="6" fill="none"/>
+<path d="M207 229Q157 255 126 300Q177 300 221 244" fill="var(--shade)" stroke="#143f3a" stroke-width="4"/>
+<path d="M224 253L219 282m-12 3q13-16 23 0m25-32-4 28m-13 3q12-15 23-1" stroke="#f6b74e" stroke-width="7" fill="none"/>
+<path d="M168 225Q179 206 183 168C182 84 293 77 297 156Q296 182 280 196C311 283 188 303 168 225Z" fill="var(--body)" stroke="#153e37" stroke-width="4"/>
+<path d="M183 168Q179 138 162 133L185 134Q180 108 164 102Q198 99 209 126" fill="var(--body)"/>
+<path d="M192 177Q229 214 284 183L280 196Q236 221 192 177" fill="#1b5151"/>
+<path d="M161 251Q185 238 190 206C194 166 256 198 225 230Q200 255 161 251Z" fill="var(--wing)" stroke="var(--shade)" stroke-width="4"/>
+<path d="M187 236Q209 229 215 211" stroke="var(--shade)" stroke-width="5" fill="none"/>
+<circle cx="258" cy="147" r="24" fill="#fff9df"/><circle cx="262" cy="147" r="17" fill="#153537"/><circle cx="256" cy="140" r="6" fill="white"/>
+<path d="M284 151Q327 150 302 191Q300 174 277 170Z" fill="#f57143" stroke="#773324" stroke-width="3"/>
+<ellipse cx="231" cy="172" rx="11" ry="5" fill="#ef9165" opacity=".78"/>
+</g>
+<g id="turtle">
+<ellipse cx="231" cy="271" rx="138" ry="12" fill="#063539" opacity=".45"/>
+<g fill="var(--body)" stroke="#133d39" stroke-width="4"><path d="M149 217Q124 260 159 268Q176 273 178 227L232 225Q241 280 265 267Q276 253 266 227Q339 230 339 174C340 115 265 116 273 175L254 201Z"/>
+<path d="M103 224Q136 77 250 146Q279 168 281 225Z" fill="var(--wing)"/>
+<path d="M148 149L188 174 224 139M188 174V223M135 183L113 202M230 180L263 217" fill="none" stroke="var(--shade)" stroke-width="8"/>
+<path d="M100 213Q171 225 284 214L287 230Q186 245 100 228Z" fill="#ffce78"/></g>
+<circle cx="310" cy="158" r="13" fill="white"/><circle cx="312" cy="159" r="9" fill="#143337"/><circle cx="315" cy="155" r="3" fill="white"/><path d="M316 184q9 7 21-2" fill="none" stroke="#103e3a" stroke-width="4"/>
+</g>
+</g>
+</svg>
+<div class="audiobar"><button id="play"></button><span id="audio" aria-live="polite"></span></div>
+<p lang="sa" id="lyric"></p>
+</div>
+<section class="lesson">
+<div class="kicker" id="step"></div>
+<h1 id="title" tabindex="-1"></h1>
+<p id="prompt"></p>
+<div id="choices"></div>
+<p id="feedback" role="status"></p>
+<button id="next" hidden></button>
+<div class="progress" aria-hidden="true"><i class="on"></i><i id="last"></i></div>
+</section>
+</div>
+<aside>
+<details open><summary id="review"></summary><div class="notesbody"><div><h2 id="idea"></h2><p id="theory"></p></div><div><h2 id="ask"></h2><p id="question"></p></div></div></details>
+<div class="tags"><span id="note"></span><code>@@REV@@</code></div>
+</aside>
+</main>
+<script id="data" type="application/json">@@PACK@@</script>
+<!-- singer -->
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const pack=JSON.parse($('data').textContent);
+let locale=0, index=0, test=false, solved=false, wrong='', context, singer, generation=0;
+const t=(en,hi)=>locale?hi:en, tr=pair=>pair[locale];
+const voices=typeof window.AlpaLocalSinger==='function';
+const nodes=new Set(),cache=new Map();
+function stop(){
+  generation++;
+  for(const node of nodes){try{node.stop()}catch{}}
+  nodes.clear();
+  $('art').classList.remove('singing');
+}
+function source(node,start){
+  nodes.add(node);
+  node.onended=()=>{nodes.delete(node);node.disconnect()};
+  node.start(start);
+}
+async function line(text,melody){
+  if(!voices)return null;
+  singer??=new AlpaLocalSinger();
+  if(!cache.has(text)){
+    const take=await singer.render({text:text+' ।',voiceProfile:'girl',mode:'mohanam',
+      overrides:[...melody],sa:220,matra:.185,ornaments:true,seed:72});
+    const length=Math.ceil((take.words.at(-1).end+.15)*take.sampleRate);
+    const buffer=context.createBuffer(1,length,take.sampleRate);
+    buffer.copyToChannel(take.samples.subarray(0,length),0);
+    cache.set(text,buffer);
+  }
+  return cache.get(text);
+}
+function playTake(buffer,notes,at){
+  if(buffer){
+    const n=context.createBufferSource();n.buffer=buffer;n.connect(context.destination);
+    source(n,at);return at+buffer.duration;
+  }
+  for(const char of notes){
+    const f={S:220,R:247,G:277.18,P:329.63,D:370}[char];
+    const n=context.createOscillator(),gain=context.createGain();
+    n.frequency.value=f;
+    gain.gain.setValueAtTime(.001,at);gain.gain.exponentialRampToValueAtTime(.13,at+.03);
+    gain.gain.exponentialRampToValueAtTime(.001,at+.27);
+    n.connect(gain).connect(context.destination);
+    source(n,at);n.stop(at+.3);at+=.25;
+  }
+  return at;
+}
+function caption(){
+  return test?(solved?'हरितः कच्छपः':'___ कच्छपः'):index&&!solved?'___ शुकः':'हरितः शुकः';
+}
+async function listen(){
+  stop();
+  const id=generation;
+  const song=test?(solved?['हरितः कच्छपः','RGPDGS']:['कच्छपः','DGS']):['हरितः शुकः','RGPDS'];
+  const duet=index===1&&!test;
+  try{
+    context??=new AudioContext();await context.resume();
+    if(id!==generation)return;
+    const first=await line(...song), reply=duet?await line('शुकः','DS'):null;
+    if(id!==generation)return;
+    $('art').classList.add('singing');
+    $('lyric').textContent=test?caption():song[0];
+    let end=playTake(first,song[1],context.currentTime+.03);
+    function after(at,callback){
+      setTimeout(()=>{if(id===generation)callback()},Math.max(0,(at-context.currentTime)*1000));
+    }
+    if(duet){
+      after(end,()=>{$('lyric').textContent='♪ ♪ ♪   ___ शुकः'});
+      end=playTake(reply,'DS',end+1.65);
+    }
+    after(end+.12,()=>{$('art').classList.remove('singing');$('lyric').textContent=caption()});
+  }catch{if(id===generation){stop();$('lyric').textContent=caption();$('audio').textContent=t('Read along','साथ पढ़ो')}}
+}
+function draw(){
+  const route=pack.routes[index], task=test?pack.check:route;
+  document.documentElement.lang=locale?'hi':'en';
+  $('ref').textContent=t('Class 6   ·   Dīpakam   /   Chapter 8','कक्षा ६   ·   दीपकम्   /   पाठ ८');
+  $('lang').textContent=t('हिन्दी','English');$('lang').lang=locale?'en':'hi';
+  $('step').textContent=test?t('02   /   Try it somewhere new','०२   /   नई जगह पर आज़माओ'):t('01   /   Find the word','०१   /   शब्द ढूँढ़ो');
+  $('title').textContent=tr(task.title);$('prompt').textContent=tr(task.prompt);
+  $('art').className='art'+(test?' test':'')+(solved?' coloured':'');
+  $('play').textContent=voices?t('▶   Sing it','▶   गीत सुनो'):t('▶   Play tune','▶   धुन सुनो');
+  $('audio').textContent=voices?t('Svara voice','स्वर गायन'):t('Guide tones','सुर संकेत');
+  $('lyric').textContent=caption();
+  $('last').classList.toggle('on',test);
+  pack.routes.forEach((item,i)=>{
+    const el=$(item.id);el.textContent=tr(item.name);
+    el.setAttribute('aria-pressed',String(index===i));
+  });
+  $('choices').replaceChildren();
+  for(const word of test?['श्वेतः','हरितः','कृष्णः']:index?['शुकः','हरितः']:['हरितः','शुकः']){
+    const el=document.createElement('button');el.lang='sa';el.textContent=word;
+    el.disabled=solved;
+    if(solved&&word==='हरितः')el.className='won';
+    if(!solved&&wrong===word)el.className='try';
+    el.onclick=()=>{
+      stop();
+      solved=word==='हरितः';
+      wrong=solved?'':word;
+      draw();
+      if(solved)$('next').focus({preventScroll:true});
+      else $('choices').querySelector('.try').focus({preventScroll:true});
+    };
+    $('choices').append(el);
+  }
+  $('feedback').className=wrong?'hint':'';
+  $('feedback').textContent=solved?tr(task.success):wrong?(test?(wrong==='श्वेतः'?t('श्वेतः means white. ','श्वेतः यानी सफ़ेद। '):t('कृष्णः means black. ','कृष्णः यानी काला। ')):'')+tr(task.hint):'';
+  $('next').hidden=!solved;
+  $('next').textContent=test?t('Try the other way →','दूसरा तरीका आज़माओ →'):t('Meet a new animal →','नए जीव से मिलो →');
+  $('review').textContent=t('For the reviewer','समीक्षक के लिए');
+  $('idea').textContent=t('The teaching idea','पढ़ाने का तरीका');$('theory').textContent=tr(route.theory);
+  $('ask').textContent=t('Try this tomorrow','कल यह आज़माएँ');
+  $('question').textContent=t('Hide both pictures and all choices. Ask for “green” with a different animal. Can the learner supply the word without the tune?','दोनों चित्र और सारे विकल्प छिपाएँ। किसी और जीव के साथ ‘हरा’ पूछें। क्या बच्चा धुन के बिना शब्द बोल पाता है?');
+  $('note').textContent=t('Local rehearsal   ·   Two sample ideas   ·   No microphone or saved answers','स्थानीय अभ्यास   ·   दो नमूने   ·   कोई रिकॉर्डिंग या सहेजे गए उत्तर नहीं');
+}
+function jump(i,check=false){
+  stop();index=i;test=check;solved=false;wrong='';draw();
+}
+$('lang').onclick=()=>{stop();locale=1-locale;draw()};
+$('paint').onclick=()=>jump(0);
+$('echo').onclick=()=>jump(1);
+$('play').onclick=listen;
+$('next').onclick=()=>{jump(test?1-index:index,!test);$('title').focus()};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){stop();$('lyric').textContent=caption()}});
+draw();
+})();
+</script>
+</body></html>

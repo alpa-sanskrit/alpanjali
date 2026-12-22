@@ -1,0 +1,78 @@
+{
+  "goal": "vi.08.colour.green",
+  "edition": "Class VI · Dīpakam · 08 · pp. 89–97",
+  "routes": [
+    {
+      "id": "paint",
+      "name": [
+        "Paint the parrot",
+        "तोते में रंग भरो"
+      ],
+      "title": [
+        "Who stole the paint?",
+        "रंग कौन ले गया?"
+      ],
+      "prompt": [
+        "Which word will paint the parrot green?",
+        "किस शब्द से तोते में हरा रंग भरेगा?"
+      ],
+      "hint": [
+        "शुकः draws the parrot. Its feathers still need colour. Try the other word.",
+        "शुकः से तोता बना। अब पंखों में रंग भरने वाला शब्द चुनो।"
+      ],
+      "success": [
+        "हरितः gives the feathers their green. शुकः gives the bird its name.",
+        "हरितः ने हरा रंग भरा। शुकः यानी तोता।"
+      ],
+      "theory": [
+        "Separate the thing from its colour through a visible consequence. Tap शुकः first to test the clue.",
+        "चीज़ और उसके रंग को अलग करके दिखाओ। पहले शुकः चुनकर संकेत जाँचो।"
+      ]
+    },
+    {
+      "id": "echo",
+      "name": [
+        "Sing the gap",
+        "खाली जगह गाओ"
+      ],
+      "title": [
+        "The missing three notes",
+        "तीन सुर कहाँ गए?"
+      ],
+      "prompt": [
+        "Hear the whole line. Sing just “green” in the gap, then choose the word you sang.",
+        "पूरी पंक्ति सुनो। खाली जगह में सिर्फ़ ‘हरा’ गाओ। फिर वही शब्द चुनो।"
+      ],
+      "hint": [
+        "शुकः is the two-note answer from the bird. Try the three notes at the beginning.",
+        "शुकः तोते का दो सुरों वाला जवाब है। आरम्भ के तीन सुर गाकर देखो।"
+      ],
+      "success": [
+        "You found हरितः. Sing the three opening notes, then let the parrot answer.",
+        "तुमने हरितः ढूँढ़ लिया। पहले तीन सुर तुम गाओ, फिर तोते को जवाब देने दो।"
+      ],
+      "theory": [
+        "Let the child own half the duet. Listen for a real pause before शुकः. The app cannot assess singing.",
+        "गीत का आधा हिस्सा बच्चे को दो। शुकः से पहले विराम सुनो। ऐप गायन का मूल्यांकन नहीं करता।"
+      ]
+    }
+  ],
+  "check": {
+    "title": [
+      "A visitor at the pond",
+      "तालाब में मेहमान"
+    ],
+    "prompt": [
+      "Now say “a green turtle”. Which word fills the gap?",
+      "अब ‘हरा कछुआ’ कहो। खाली जगह में कौन सा शब्द आएगा?"
+    ],
+    "hint": [
+      "That is a colour, too. Which colour did the parrot wear?",
+      "यह भी एक रंग है। तोते का रंग याद है?"
+    ],
+    "success": [
+      "हरितः still means green. कच्छपः means turtle. The animal changed. The colour stayed.",
+      "हरितः यानी हरा। कच्छपः यानी कछुआ। जीव बदला, रंग वही रहा।"
+    ]
+  }
+}
